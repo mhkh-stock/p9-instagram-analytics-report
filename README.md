@@ -84,6 +84,9 @@ type table + top-5 table + 6 actions all present and legible.
 
 ## How to run it (under 5 steps)
 
+First time only: `pip install -r requirements.txt` (reportlab,
+matplotlib — pinned versions, verified with Python 3.12).
+
 1. Open `outputs/instagram_analytics_report_SAMPLE.pdf` — that is
    the deliverable.
 2. To regenerate the sample data: `python3 src/generate_sample_data.py`.
