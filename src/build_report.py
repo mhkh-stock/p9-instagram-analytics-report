@@ -94,6 +94,17 @@ plt.savefig(CHART_DIR / "er_by_type.png", dpi=150)
 plt.close()
 
 top5 = sorted(rows, key=lambda r: -r["engagement_rate_pct"])[:5]
+# The menu-poll post's rank is computed from the data, not typed in:
+# on a real client's export it will not be #3.
+_ranked = sorted(rows, key=lambda r: -r["engagement_rate_pct"])
+poll_rank = next((i + 1 for i, r in enumerate(_ranked)
+                  if "menu poll" in r["topic"].lower()), None)
+action4 = ("4. Ask a question in every image post: "
+           f"the menu-poll post is #{poll_rank} overall, "
+           "so end image captions with one question to lift comments."
+           if poll_rank else
+           "4. Ask a question in every image post: "
+           "end image captions with one question to lift comments.")
 
 styles = getSampleStyleSheet()
 story = [
@@ -151,8 +162,7 @@ actions = [
     "3. Reuse the winning proof format: the top post is a customer-review "
     "screenshot — post one real review every week; social proof beats new "
     "dish announcements.",
-    "4. Ask a question in every image post: the menu-poll post is #3 overall, "
-    "so end image captions with one question to lift comments.",
+    action4,
     "5. Fix the weak tail: image posts average the lowest reach — pair every "
     "price-list or announcement image with a Reel the same week.",
     "6. Repeat, don't reinvent: the top 5 span all three formats, so the "
